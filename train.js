@@ -1,3 +1,25 @@
+// TASK B:
+
+// Masalani izohi
+// Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+// MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
+
+// Masalani yechimi:
+function countDigits(string) {
+  let count = 0;
+
+  for (let i = 0; i < string.length; i++) {
+    if (string[i] >= "0" && string[i] <= "9") {
+      count++;
+    }
+  }
+  return count;
+}
+
+console.log(countDigits("ad2a54y79wet0sfgb9"));
+
+// console.log("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$4$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
+
 // A - TASK
 
 // Masalani izohi
@@ -9,18 +31,18 @@
 
 // Masalani yechimi:
 
-function countLetter(tekshiruv, soz) {
-  let count = 0;
+// function countLetter(tekshiruv, soz) {
+//   let count = 0;
 
-  for (let index = 0; index < soz.length; index++) {
-    if (soz[index] === tekshiruv) {
-      count++;
-    }
-  }
-  return count;
-}
+//   for (let index = 0; index < soz.length; index++) {
+//     if (soz[index] === tekshiruv) {
+//       count++;
+//     }
+//   }
+//   return count;
+// }
 
-console.log(countLetter("e", "engineer"));
+// console.log(countLetter("e", "engineer"));
 
 // console.log("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$4$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
 
