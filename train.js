@@ -1,3 +1,79 @@
+/*
+MITASK-C 
+
+Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
+MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+*/
+
+// Masalani yechimi:
+
+const moment = require("moment");
+
+class Shop {
+  constructor(non, lagmon, cola) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
+  }
+
+  vaqt() {
+    return moment().format("HH:mm");
+  }
+
+  qoldiq() {
+    return `Hozir ${this.vaqt()} da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud`;
+  }
+
+  sotish(mahsulot, miqdor) {
+    if (mahsulot === "non") {
+      if (this.non < miqdor) {
+        return "Non yetarli emas";
+      }
+      this.non -= miqdor;
+    } else if (mahsulot === "lagmon") {
+      if (this.lagmon < miqdor) {
+        return "Lagmon yetarli emas";
+      }
+      this.lagmon -= miqdor;
+    } else if (mahsulot === "cola") {
+      if (this.cola < miqdor) {
+        return "Cola yetarli emas";
+      }
+      this.cola -= miqdor;
+    } else {
+      return "Bunday mahsulot mavjud emas";
+    }
+
+    return `Hozir ${this.vaqt()} da ${miqdor}ta ${mahsulot} sotildi`;
+  }
+
+  qabul(mahsulot, miqdor) {
+    if (mahsulot === "non") {
+      this.non += miqdor;
+    } else if (mahsulot === "lagmon") {
+      this.lagmon += miqdor;
+    } else if (mahsulot === "cola") {
+      this.cola += miqdor;
+    } else {
+      return "Bunday mahsulot mavjud emas";
+    }
+
+    return `Hozir ${this.vaqt()} da ${miqdor}ta ${mahsulot} qabul qilindi`;
+  }
+}
+
+const shop = new Shop(4, 5, 2);
+
+console.log(shop.qoldiq());
+
+console.log(shop.sotish("non", 3));
+
+console.log(shop.qabul("cola", 4));
+
+console.log(shop.qoldiq());
+
+// console.log("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$4$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
+
 // TASK B:
 
 // Masalani izohi
@@ -5,18 +81,18 @@
 // MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 
 // Masalani yechimi:
-function countDigits(string) {
-  let count = 0;
+// function countDigits(string) {
+//   let count = 0;
 
-  for (let i = 0; i < string.length; i++) {
-    if (string[i] >= "0" && string[i] <= "9") {
-      count++;
-    }
-  }
-  return count;
-}
+//   for (let i = 0; i < string.length; i++) {
+//     if (string[i] >= "0" && string[i] <= "9") {
+//       count++;
+//     }
+//   }
+//   return count;
+// }
 
-console.log(countDigits("ad2a54y79wet0sfgb9"));
+// console.log(countDigits("ad2a54y79wet0sfgb9"));
 
 // console.log("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$4$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
 
