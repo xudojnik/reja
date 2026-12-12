@@ -1,4 +1,26 @@
 /*
+TASK D : 
+
+Shunday function tuzing, u 2ta string parametr ega bolsin, hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin
+
+MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;*/
+
+// Masalani yechimi:
+
+function checkContent(str1, str2) {
+  if (str1.length !== str2.length) {
+    return false;
+  }
+
+  let a = str1.split("").sort().join("");
+  let b = str2.split("").sort().join("");
+  return a === b;
+}
+console.log(checkContent("mitgroup", "gmtiprou"));
+
+// console.log("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$4$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
+
+/*
 MITASK-C 
 
 Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
@@ -7,70 +29,70 @@ MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta 
 
 // Masalani yechimi:
 
-const moment = require("moment");
+// const moment = require("moment");
 
-class Shop {
-  constructor(non, lagmon, cola) {
-    this.non = non;
-    this.lagmon = lagmon;
-    this.cola = cola;
-  }
+// class Shop {
+//   constructor(non, lagmon, cola) {
+//     this.non = non;
+//     this.lagmon = lagmon;
+//     this.cola = cola;
+//   }
 
-  vaqt() {
-    return moment().format("HH:mm");
-  }
+//   vaqt() {
+//     return moment().format("HH:mm");
+//   }
 
-  qoldiq() {
-    return `Hozir ${this.vaqt()} da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud`;
-  }
+//   qoldiq() {
+//     return `Hozir ${this.vaqt()} da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud`;
+//   }
 
-  sotish(mahsulot, miqdor) {
-    if (mahsulot === "non") {
-      if (this.non < miqdor) {
-        return "Non yetarli emas";
-      }
-      this.non -= miqdor;
-    } else if (mahsulot === "lagmon") {
-      if (this.lagmon < miqdor) {
-        return "Lagmon yetarli emas";
-      }
-      this.lagmon -= miqdor;
-    } else if (mahsulot === "cola") {
-      if (this.cola < miqdor) {
-        return "Cola yetarli emas";
-      }
-      this.cola -= miqdor;
-    } else {
-      return "Bunday mahsulot mavjud emas";
-    }
+//   sotish(mahsulot, miqdor) {
+//     if (mahsulot === "non") {
+//       if (this.non < miqdor) {
+//         return "Non yetarli emas";
+//       }
+//       this.non -= miqdor;
+//     } else if (mahsulot === "lagmon") {
+//       if (this.lagmon < miqdor) {
+//         return "Lagmon yetarli emas";
+//       }
+//       this.lagmon -= miqdor;
+//     } else if (mahsulot === "cola") {
+//       if (this.cola < miqdor) {
+//         return "Cola yetarli emas";
+//       }
+//       this.cola -= miqdor;
+//     } else {
+//       return "Bunday mahsulot mavjud emas";
+//     }
 
-    return `Hozir ${this.vaqt()} da ${miqdor}ta ${mahsulot} sotildi`;
-  }
+//     return `Hozir ${this.vaqt()} da ${miqdor}ta ${mahsulot} sotildi`;
+//   }
 
-  qabul(mahsulot, miqdor) {
-    if (mahsulot === "non") {
-      this.non += miqdor;
-    } else if (mahsulot === "lagmon") {
-      this.lagmon += miqdor;
-    } else if (mahsulot === "cola") {
-      this.cola += miqdor;
-    } else {
-      return "Bunday mahsulot mavjud emas";
-    }
+//   qabul(mahsulot, miqdor) {
+//     if (mahsulot === "non") {
+//       this.non += miqdor;
+//     } else if (mahsulot === "lagmon") {
+//       this.lagmon += miqdor;
+//     } else if (mahsulot === "cola") {
+//       this.cola += miqdor;
+//     } else {
+//       return "Bunday mahsulot mavjud emas";
+//     }
 
-    return `Hozir ${this.vaqt()} da ${miqdor}ta ${mahsulot} qabul qilindi`;
-  }
-}
+//     return `Hozir ${this.vaqt()} da ${miqdor}ta ${mahsulot} qabul qilindi`;
+//   }
+// }
 
-const shop = new Shop(4, 5, 2);
+// const shop = new Shop(4, 5, 2);
 
-console.log(shop.qoldiq());
+// console.log(shop.qoldiq());
 
-console.log(shop.sotish("non", 3));
+// console.log(shop.sotish("non", 3));
 
-console.log(shop.qabul("cola", 4));
+// console.log(shop.qabul("cola", 4));
 
-console.log(shop.qoldiq());
+// console.log(shop.qoldiq());
 
 // console.log("$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$4$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$")
 
