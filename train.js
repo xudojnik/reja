@@ -1,4 +1,31 @@
 /*
+TASK K: 
+
+Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin.
+MASALAN: countVowels("string") return 1;
+*/
+
+// Masalani yechimi:
+function countVowels(str) {
+    let vowels = "aeiou";
+    let count = 0;
+    for ( let i = 0; i< str.length; i++) {
+        if(vowels.includes(str[i])) {
+            count++;
+        }
+    }
+    return count;
+}
+
+console.log(countVowels("string"));
+
+
+
+
+
+
+
+/*
 TASK F:
 
 Yagona string argumentga ega findDoublers nomli function tuzing
@@ -9,31 +36,19 @@ MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takror
 */
 
 // Masalani yechimi:
-function findDoublers(str) {
-    for (let i = 0; i < str.length; i++) {
-        for (let j = i + 1; j < str.length; j++) {
-            if (str[i] === str[j]) {
-                return true;
-            }
-        }
-    }
+// function findDoublers(str) {
+//     for (let i = 0; i < str.length; i++) {
+//         for (let j = i + 1; j < str.length; j++) {
+//             if (str[i] === str[j]) {
+//                 return true;
+//             }
+//         }
+//     }
 
-    return false;
-}
+//     return false;
+// }
 
-console.log(findDoublers("hello")); // true
-
-
-
-
-
-
-
-
-
-
-
-
+// console.log(findDoublers("hello")); // true
 
 
 /*
